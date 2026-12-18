@@ -18,7 +18,7 @@ const tag='kharcha-quick'
 function preset(reg,x,body='Tap Save to record one expense'){
  return reg.showNotification('₹'+x.amount+' · '+x.category,{body,icon:'./icon-192.png',tag,data:x,actions:[{action:'save',title:'Save'}],silent:true})
 }
-const cacheName='kharcha-v4.5-shell'
+const cacheName='kharcha-v4.5.2-shell'
 const files=['./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png']
 self.oninstall=e=>e.waitUntil((async()=>{
  const c=await caches.open(cacheName)
