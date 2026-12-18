@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "Kharcha 4.2 \u2013 Expense Tracker",
+  "name": "Kharcha \u2013 Expense Tracker",
   "short_name": "Kharcha",
   "description": "A clean, simple expense tracker with private on-device storage and clear spending charts.",
   "lang": "en-IN",
@@ -12,9 +12,8 @@
     "minimal-ui",
     "browser"
   ],
-  "orientation": "portrait",
   "background_color": "#f3f6f5",
-  "theme_color": "#0f766e",
+  "theme_color": "#07584f",
   "categories": [
     "finance",
     "productivity",
@@ -50,6 +49,18 @@
           "src": "icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Budgets",
+      "url": "./?t=budgets",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
         }
       ]
     },
