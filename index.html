@@ -7,7 +7,7 @@ body.dark{color-scheme:dark;--bg:#0c1616;--card:#182726;--ink:#edf7f6;--mut:#afc
 main,nav{max-width:660px;margin:auto}main{padding:calc(19px + env(safe-area-inset-top)) 16px calc(108px + env(safe-area-inset-bottom))}
 button,input,select{color:inherit;font:inherit;background:transparent;border:0;border-radius:13px;min-height:44px;padding:8px;cursor:pointer}button{font-weight:600}button:active{opacity:.65}button:hover{background-color:#83999916}button:focus-visible,input:focus,select:focus,summary:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
 input,select{background:var(--bg);border:1px solid var(--line);padding:12px;font-size:16px;width:100%;margin:5px 0}label,small,.muted,p{color:var(--mut);font-size:13px}label{display:block;font-weight:600;margin:12px 0}label input,label select{color:var(--ink);font-weight:400}small{display:block}p{margin:7px 0 12px}
-h1,h2,h3{letter-spacing:-.035em;margin:0}h1{font-size:23px}h2{font-size:18px;margin:21px 0 12px}h3{font-size:16px}svg{vertical-align:middle;flex:none}.row,header,.period,.item,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}.grow{flex:1}header{margin-bottom:18px}header img{border-radius:12px;width:36px}.period{font-size:14px;gap:0}.period button{width:37px}
+h1,h2,h3{letter-spacing:-.035em;margin:0}h1{font-size:23px}h2{font-size:18px;margin:21px 0 12px}h3{font-size:16px}svg{vertical-align:middle;flex:none}.row,header,.period,.item,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}.grow{flex:1}header{margin-bottom:18px}header img{border-radius:12px;width:36px}.period{font-size:14px;gap:0}
 .card,.hero,details{background:var(--card);border-radius:21px;padding:18px;margin-bottom:12px;border:1px solid var(--line)}
 .hero{background:radial-gradient(ellipse at 100% 0%,#148776,transparent 65%),#064e47;color:white;position:relative;overflow:hidden;border:none;padding:21px}
 .hero:before{content:"";position:absolute;right:-102px;top:-114px;width:200px;height:200px;border:1px solid #ffffff29;border-radius:50%;box-shadow:0 0 0 18px #ffffff0a,0 0 0 39px #ffffff09,0 0 0 62px #ffffff08;pointer-events:none}
@@ -18,9 +18,33 @@ dialog{width:min(500px,100%);border:0;border-radius:24px 24px 0 0;background:var
 summary{cursor:pointer;font-weight:600;min-height:32px;line-height:32px}details[open] summary{margin-bottom:10px}.chart{display:flex;gap:5px;margin:16px 0 0}.chart button{flex:1;padding:0;font-size:11px}.column{height:105px;display:flex;align-items:end;justify-content:center;margin:8px 0}.column i{background:var(--ac);width:65%;border-radius:7px 7px 2px 2px}.chart button:last-child{color:var(--ac);background:var(--mint)}
 #toast{position:fixed;bottom:calc(98px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#143e37;color:white;padding:12px 16px;border-radius:15px;width:max-content;max-width:90%;z-index:4}
 @media(min-width:560px){dialog{margin:auto;border-radius:22px}main{padding-top:32px}nav{border-radius:22px 22px 0 0}}
-@media(max-width:360px){main{padding-left:10px;padding-right:10px}header img{display:none}h1{font-size:19px}.period button{width:31px;padding:3px}}
+@media(max-width:360px){main{padding-left:10px;padding-right:10px}header img{display:none}h1{font-size:19px}}
+header{flex-wrap:wrap;row-gap:5px;margin-bottom:14px}
+header>.row,.period{flex:none;white-space:nowrap;overflow-wrap:normal}
+.period{margin-left:auto;max-width:100%;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.period:has(small){background:none;box-shadow:none}
+.period button{flex:none;width:42px;padding:0;color:var(--ac)}
+.period .month{width:auto;min-width:6.2em;padding:0 3px;color:var(--ink);white-space:nowrap}
+@media(max-width:395px){header img{width:30px}header>.row{gap:7px}h1{font-size:20px}.period button{width:38px}}
+@media(max-width:360px){.period button{width:36px}}
+.ringbox{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ringbox>.grow{flex:1 1 122px}
+.ring{width:100px;aspect-ratio:1;position:relative;flex:none}
+.ring svg{width:100%;height:100%}
+.ring strong{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:19px;letter-spacing:-.04em}
+.ringbox h3{font-size:20px;margin:2px 0 6px}
+.ringbox .link{font-weight:650}
+.ringbox .danger{color:var(--red)}
+.more{width:100%;margin:8px 0}
+.chips button[aria-pressed=true]{background:var(--ac);color:var(--card)}
+ .swipe{position:relative;overflow:hidden;border-radius:12px}.swipe+.swipe{border-top:1px solid var(--line)}.gesture{position:relative;background:var(--card)!important;touch-action:pan-y pinch-zoom;transition:transform .17s}.tools{position:absolute;right:0;inset-block:0;display:flex;align-items:stretch}.tools button{border-radius:0;width:71px;font-size:14px}.tools .danger{background:#ffe4df;color:#982d21}.slid .gesture{transform:translateX(-142px)}.swipe:not(.slid) .tools{visibility:hidden}
+.switcher{display:flex;gap:5px;margin-bottom:14px;padding:4px;background:var(--card);border-radius:16px}.switcher button{flex:1;font-size:14px}
+.cal{padding:15px 11px}.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.week small{padding:5px 0}.week button{background:rgba(39,172,144,var(--level));position:relative;padding:2px 0;min-height:42px;font-size:14px;border-radius:11px}.week button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ac)}.week i{position:absolute;bottom:5px;left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:currentColor}
+#gate{display:none}.locked main,.locked nav,.locked dialog{display:none!important}.locked #gate{display:block;max-width:350px;text-align:center;margin:20vh auto;padding:24px}
+#toast button{color:#aff6df;margin-left:12px}
+@media(prefers-reduced-motion:reduce){.gesture{transition:none}}
 </style></head><body>
-<main><header><div class="row"><img src="icon-192.png" alt=""><h1>Kharcha</h1></div><div id="period" class="period"></div></header>
+<div id="gate"></div><main><header><div class="row"><img src="icon-192.png" alt=""><h1>Kharcha</h1></div><div id="period" class="period"></div></header>
 <button class="soft" id="update" hidden onclick="location.reload()">Update ready · Reload</button>
 <section id="view"></section></main><nav aria-label="Main"></nav>
 <dialog id="sheet" aria-labelledby="heading"><form id="form" autocomplete="off"></form></dialog><div id="toast" role="status" hidden></div>
@@ -45,21 +69,65 @@ function read(){
 function save(change){
  try{
  if(localStorage.getItem(key)!==raw){read();sheet.close();render();alert('Another window saved changes. Please try again.');return false}
- const next=structuredClone(data);change(next);const txt=JSON.stringify(next);localStorage.setItem(key,txt);raw=txt;data=next
+ const next=structuredClone(data);change(next);if(next.trash)next.trash=recentTrash(next);const txt=JSON.stringify(next);localStorage.setItem(key,txt);raw=txt;data=next
  }catch(e){alert('Could not save. Check browser storage. '+e.message);return false}
- sheet.close();render();return true
+ sheet.close();render();scheduleBackup();return true
 }
-const rowsFor=m=>data.expenses.filter(x=>x.date.startsWith(m)).reverse().sort((a,b)=>b.date.localeCompare(a.date))
+const monthLabel=m=>['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(m.slice(5))-1]+' '+m.slice(0,4)
+const dateLabel=new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric'})
+let indexed,positions,months,historyRows,searchText='',everyMonth=true
+function indexRows(){
+ if(indexed===data.expenses)return
+ indexed=data.expenses;positions=new Map();months=new Map();historyRows=null
+ indexed.forEach((x,i)=>{
+ positions.set(x,i)
+ const m=x.date.slice(0,7)
+ if(!months.has(m))months.set(m,[])
+ months.get(m).push(x)
+ })
+}
+const byDate=(a,b)=>a.date===b.date?positions.get(b)-positions.get(a):a.date>b.date?-1:1
+function rowsFor(m){
+ indexRows()
+ if(!m)return historyRows??=[...indexed].sort(byDate)
+ const rows=months.get(m)||[]
+ if(!rows.sorted){rows.sort(byDate);rows.sorted=true}
+ return rows
+}
+function grouped(rows){
+ const groups=new Map()
+ for(const x of rows){if(!groups.has(x.category))groups.set(x.category,[]);groups.get(x.category).push(x)}
+ return groups
+}
+function ring(total,limit){
+ if(!limit)return '<div class="card"><h3>'+money(total)+' spent</h3><small>Set a monthly limit to see your budget chart.</small></div>'
+ const over=total>limit,ratio=total/limit*100,pct=ratio>999?'999%+':over&&ratio<101?'>100%':Math.floor(ratio+1e-8)+'%'
+ return `<div class="card ringbox"><div class="ring">
+ <svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke-width="10"><circle cx="50" cy="50" r="43" stroke="var(--line)"/><circle cx="50" cy="50" r="43" stroke="${over?'var(--red)':'var(--ac)'}" pathLength="100" stroke-dasharray="${Math.min(100,ratio)} 100" transform="rotate(-90 50 50)"/></svg>
+ <strong>${pct}<small>used</small></strong></div><div class="grow"><small>Spent of ${money(limit)}</small><h3>${money(total)}</h3><div class="link ${over?'danger':''}">${remaining(total,limit)}</div></div></div>`
+}
+function batch(container,rows){
+ let count=0
+ const load=()=>{
+ const next=rows.slice(count,count+40);count+=next.length
+ container.insertAdjacentHTML('beforeend',entries(next))
+ if(count<rows.length){
+ const more=document.createElement('button');more.className='link more';more.textContent='Show more · '+(rows.length-count)+' left'
+ more.onclick=()=>{more.remove();load()};container.append(more)
+ }
+ }
+ load()
+}
 const remaining=(spent,limit)=>money(Math.abs(limit-spent))+(spent>limit?' over':' left')
 const bar=(a,b)=>`<div class="track"><i style="width:${Math.min(100,100*a/b)}%;${a>b?'background:#f67260':''}"></i></div>`
 const empty=()=>`<div class="card empty">${icon('Receipt',34)}<h3>No expenses this month</h3><p>Record your first payment to see it here.</p><button class="soft" onclick="expense()">＋ Add expense</button></div>`
-function entries(rows){return rows.map(x=>`<button class="item" onclick="expense(${data.expenses.indexOf(x)})"><span class="avatar">${esc([...x.category][0]?.toUpperCase())}</span><span class="grow">${esc(x.note||x.category)}<small>${x.note?esc(x.category)+' · ':''}${new Date(x.date+'T12:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</small></span><b>${money(x.amount)}</b>${icon('Next',15)}</button>`).join('')}
-function go(p){page=p;render();scrollTo(0,0)}
-function move(i){month=i===0?now():shift(month,i);render()}
+function entries(rows){return rows.map(x=>`<div class="swipe"><div class="tools"><button class="soft" onclick="expense(${positions.get(x)})">Edit</button><button class="danger" onclick="removeEntry(${positions.get(x)})">Delete</button></div><button class="item gesture" onclick="expense(${positions.get(x)})"><span class="avatar">${esc([...x.category][0]?.toUpperCase())}</span><span class="grow">${esc(x.note||x.category)}<small>${x.note?esc(x.category)+' · ':''}${dateLabel.format(new Date(x.date+'T12:00'))}</small></span><b>${money(x.amount)}</b>${icon('Next',15)}</button></div>`).join('')}
+function go(p){if(p==='History'){searchText='';everyMonth=true}page=p;render();scrollTo(0,0)}
+function move(i,stay=false){if(stay)return;month=i===0?now():shift(month,i);render()}
 function render(){
  document.body.classList.toggle('dark',data.theme==='dark'||data.theme==='system'&&matchMedia('(prefers-color-scheme:dark)').matches)
  document.querySelector('nav').innerHTML=['Home','Insights','Add','Budgets','Settings'].map(p=>p==='Add'?`<button class="add" aria-label="Add expense" onclick="expense()">${icon(p,27)}</button>`:`<button class="${page===p?'on':''}" onclick="go('${p}')">${icon(p)}${p}</button>`).join('')
- $('period').innerHTML=page==='Settings'?'<small>Version 4.3</small>':`<button aria-label="Previous month" onclick="move(-1)">${icon('Back',18)}</button><button title="Return to this month" onclick="move(0)">${pretty(month)}</button><button aria-label="Next month" onclick="move(1)">${icon('Next',18)}</button>`
+ $('period').innerHTML=page==='Settings'?'<small>Version 4.5</small>':`<button aria-label="Previous month" onclick="move(-1)">${icon('Back',18)}</button><button class="month" title="Return to this month" onclick="move(0)">${monthLabel(month)}</button><button aria-label="Next month" onclick="move(1)">${icon('Next',18)}</button>`
  const rows=rowsFor(month),total=sum(rows),limit=data.budget,current=month===now()
  if(page==='Home'){
  const days=current?new Date().getDate():new Date(+month.slice(0,4),+month.slice(5),0).getDate()
@@ -70,22 +138,36 @@ function render(){
  ${rows.length?'<div class="card list">'+entries(rows.slice(0,12))+'</div>':empty()}
  ${rows.length>12?'<button class="soft" onclick="go(\'History\')">View all transactions</button>':''}`
  }else if(page==='History'){
- view.innerHTML=`<button class="link" onclick="go('Home')">‹ Home</button><input type="search" id="query" placeholder="Search category or note" aria-label="Search transactions"><label class="row"><input style="width:22px;min-height:22px" type="checkbox" id="all" checked><span class="grow">All months</span></label><div id="matches"></div>`
- $('query').oninput=$('all').onchange=()=>{const found=($('all').checked?rowsFor(''):rows).filter(x=>(x.category+' '+x.note).toLowerCase().includes($('query').value.toLowerCase()));$('matches').innerHTML='<p>'+found.length+' entries · '+money(sum(found))+'</p><div class="card list">'+entries(found)+'</div>'};$('query').oninput()
+ view.innerHTML=`<button class="link" onclick="go('Home')">‹ Home</button><input type="search" id="query" placeholder="Search category, note or amount" aria-label="Search transactions"><label class="row"><input style="width:22px;min-height:22px" type="checkbox" id="all" checked><span class="grow">All months</span></label><div id="matches"></div>`
+ $('query').value=searchText;$('all').checked=everyMonth
+ $('query').oninput=$('all').onchange=()=>{
+ searchText=$('query').value;everyMonth=$('all').checked
+ const q=searchText.trim().toLowerCase(),source=everyMonth?rowsFor(''):rows
+ const found=q?source.filter(x=>(x.category+' '+x.note+' '+x.amount).toLowerCase().includes(q)):source
+ $('matches').innerHTML='<p>'+found.length+' entries · '+money(sum(found))+'</p>'+(found.length?'<div class="card list" id="results"></div>':'<p>No matching expenses.</p>')
+ if(found.length)batch($('results'),found)
+ };$('query').oninput()
  }else if(page==='Budgets'){
+ const groups=grouped(rows),limits=new Map(data.categoryBudgets.map(b=>[b.category,b.limit]))
  view.innerHTML=`<div class="row"><h2>Monthly budget</h2><button class="link" onclick="budget()">${limit?'Edit':'Set limit'}</button></div>
- <div class="card"><h3>${money(total)} spent</h3>${limit?bar(total,limit)+'<div class="row"><b>'+remaining(total,limit)+'</b><span>Limit '+money(limit)+'</span></div>':'<small>No monthly limit set</small>'}</div>
+ ${ring(total,limit)}
  <div class="row"><h2>Categories</h2><button class="link" onclick="budget(-1)">＋ New category</button></div><p>Tap a category to rename it or change its monthly limit. Limits repeat across months.</p>
- ${data.categories.map((c,i)=>{const used=sum(rows.filter(x=>x.category===c)),cap=data.categoryBudgets.find(x=>x.category===c)?.limit
+ ${data.categories.map((c,i)=>{const used=sum(groups.get(c)||[]),cap=limits.get(c)
  return `<button class="card" style="width:100%;text-align:left" onclick="budget(${i})"><span class="row"><strong>${esc(c)}</strong>${icon('Next',18)}</span><span class="row" style="margin-top:10px"><small>Spent</small><b>${money(used)}</b></span><span class="row"><small>Monthly limit</small><b>${cap?money(cap):'Set limit'}</b></span>${cap?bar(used,cap)+'<small class="'+(used>cap?'danger':'link')+'">'+remaining(used,cap)+'</small>':''}</button>`}).join('')}`
  }else if(page==='Insights'){
+ const tabs=`<div class="switcher"><button class="${calendarOn?'':'soft'}" onclick="switchInsight(false)">Overview</button><button class="${calendarOn?'soft':''}" onclick="switchInsight(true)">Calendar</button></div>`
+ if(calendarOn){view.innerHTML=tabs+calendar(rows);return}
  const prev=shift(month,-1),last=sum(rowsFor(prev)),diff=Math.round((total-last)*100)/100
  const trend=Array.from({length:6},(_,i)=>sum(rowsFor(shift(month,i-5))))
- const cats=[...new Set(rows.map(x=>x.category))].map(c=>[c,rows.filter(x=>x.category===c)]).sort((a,b)=>sum(b[1])-sum(a[1]))
- view.innerHTML=`<div class="card"><small>Monthly spending</small><div class="big">${money(total)}</div><b>${last?(diff?money(Math.abs(diff))+(diff>0?' more':' less')+' ('+Math.abs(diff/last*100).toFixed(1)+'%)':'No change'):'No previous spending'}</b><small>Compared with ${pretty(prev)} · ${money(last)}${current?' · Current month in progress':''}</small>
- <div class="chart">${trend.map((v,i)=>`<button title="${money(v)}" onclick="move(${i-5})">${v>=1000?(v/1000).toFixed(1)+'k':Math.round(v)}<span class="column"><i style="height:${100*v/Math.max(1,...trend)}%"></i></span>${pretty(shift(month,i-5)).split(' ')[0]}</button>`).join('')}</div></div>
- <h2>Where your money went</h2>${cats.map(([c,a])=>`<details><summary>${esc(c)} · ${money(sum(a))}</summary>${entries(a)}</details>`).join('')||empty()}`
- view.querySelectorAll('summary').forEach((s,i)=>s.insertAdjacentHTML('beforeend',bar(sum(cats[i][1]),total)))
+ const cats=[...grouped(rows)].sort((a,b)=>sum(b[1])-sum(a[1]))
+ view.innerHTML=tabs+`<div class="card"><small>Monthly spending</small><div class="big">${money(total)}</div><b>${last?(diff?money(Math.abs(diff))+(diff>0?' more':' less')+' ('+Math.abs(diff/last*100).toFixed(1)+'%)':'No change'):'No previous spending'}</b><small>Compared with ${pretty(prev)} · ${money(last)}${current?' · Current month in progress':''}</small>
+ <div class="chart">${trend.map((v,i)=>`<button title="${money(v)}" onclick="move(${i===5?'0,true':i-5})">${v>=1000?(v/1000).toFixed(1)+'k':Math.round(v)}<span class="column"><i style="height:${100*v/Math.max(1,...trend)}%"></i></span>${pretty(shift(month,i-5)).split(' ')[0]}</button>`).join('')}</div></div>
+ <h2>Where your money went</h2>${cats.map(([c,a])=>`<details><summary>${esc(c)} · ${money(sum(a))}</summary><div></div></details>`).join('')||empty()}`
+ view.querySelectorAll('details').forEach((d,i)=>{
+ const items=cats[i][1]
+ d.firstElementChild.insertAdjacentHTML('beforeend',bar(sum(items),total))
+ d.ontoggle=()=>{if(d.open&&!d.lastElementChild.childElementCount)batch(d.lastElementChild,items)}
+ })
  }else settings()
 }
 function modal(title,body,action,submit){
@@ -94,11 +176,14 @@ function modal(title,body,action,submit){
 }
 const choices=()=>data.categories.map(c=>'<option>'+esc(c)+'</option>').join('')
 const amountField=(v='')=>`<label>Amount (₹)<input id="amount" required type="number" inputmode="decimal" min="0.01" step="0.01" max="999999999999" placeholder="0.00" value="${v}" autofocus></label>`
-function expense(i){
- const x=data.expenses[i],d=month===now()?today():month+'-01'
+function expense(i,day){
+ const recent=new Set(),order=new Map(data.categories.map((c,j)=>[c,j]))
+ for(let k=data.expenses.length-1;k>=0&&recent.size<4;k--){const c=data.expenses[k].category;if(order.has(c))recent.add(c)}
+ const sorted=[...new Set([...recent,...data.categories])]
+ const x=data.expenses[i],d=day||(month===now()?today():month+'-01')
  modal(x?'Edit expense':'Add expense',amountField(x?.amount)+`
  <label>Category<input required id="cat" placeholder="Choose or type a category" value="${esc(x?.category)}" list="cats"><datalist id="cats">${choices()}</datalist></label>
- <div class="chips">${data.categories.map((c,j)=>`<button type="button" class="soft" onclick="$('cat').value=data.categories[${j}]">${esc(c)}</button>`).join('')}</div>
+ <div class="chips">${sorted.map(c=>`<button type="button" class="soft" onclick="$('cat').value=data.categories[${order.get(c)}];$('cat').oninput()">${esc(c)}</button>`).join('')}</div>
  <label>Date<input id="date" type="date" required value="${x?.date||d}"></label>
  <label>Note (optional)<input id="note" placeholder="What was it for?" value="${esc(x?.note)}"></label>
  ${x?'<button type="button" class="danger" id="remove">Delete expense</button>':''}`,x?'Save changes':'Save expense',()=>{
@@ -108,7 +193,9 @@ function expense(i){
  month=entry.date.slice(0,7);render();toast(x?'Changes saved':'Saved '+money(entry.amount))
  }
  })
- if(x)$('remove').onclick=()=>{if(confirm('Delete this expense?'))save(a=>a.expenses.splice(i,1))}
+ $('cat').oninput=()=>form.querySelectorAll('.chips button').forEach((btn,j)=>btn.setAttribute('aria-pressed',String(sorted[j]===$('cat').value)))
+ $('cat').oninput()
+ if(x)$('remove').onclick=()=>{removeEntry(i)}
 }
 function budget(i){
  const overall=i===undefined,c=data.categories[i],v=overall?data.budget:data.categoryBudgets.find(b=>b.category===c)?.limit
@@ -120,7 +207,7 @@ function budget(i){
  const name=$('name').value.trim()
  if(!name||name!==c&&(data.categories.includes(name)||c&&data.expenses.some(x=>x.category===name)))return alert('Enter a unique category name.')
  if(save(a=>{
- if(c){a.categories[i]=name;a.expenses.forEach(x=>{if(x.category===c)x.category=name})}else a.categories.push(name)
+ if(c){for(const t of recentTrash(a))if(t.x.category===c)t.x.category=name;a.categories[i]=name;a.expenses.forEach(x=>{if(x.category===c)x.category=name})}else a.categories.push(name)
  a.categoryBudgets=a.categoryBudgets.filter(x=>x.category!==c&&x.category!==name)
  if(n)a.categoryBudgets.push({category:name,limit:n})
  }))if(c&&name!==c)stopQuick(c)
@@ -133,24 +220,44 @@ function settings(){
  <details><summary>Quick entry</summary><p>On supported Android launchers, hold the installed Kharcha icon and drag Add expense to your home screen. It opens the entry form directly.</p><button class="soft" onclick="location.assign('./?a=add')">Try shortcut</button>
  <h2>Save from notifications</h2><p>Choose a frequent expense. Tap Save in the notification to log it once without opening the app. Each save queues on this device until Kharcha is active. The amount and category may show on your lock screen. Dismiss to stop.</p>
  <button class="soft" onclick="quick()">Set up preset</button> <button class="link" onclick="stopQuick()">Turn off</button></details>
- <details open><summary>Data & backup</summary>
- <button class="item" onclick="download(new Blob([JSON.stringify({...data,version:4.3},null,2)],{type:'application/json'}),'Kharcha-'+today()+'.json')">Download JSON backup ↓</button>
+ ${trashView()}${privacyControls()}${cloudPanel()}<details><summary>Files & exports</summary>
+ <button class="item" onclick="download(new Blob([JSON.stringify({...publicData(data),version:4.5},null,2)],{type:'application/json'}),'Kharcha-'+today()+'.json')">Download JSON backup ↓</button>
  <label>Export period<select id="range">${months.map(m=>'<option value="'+m+'">'+pretty(m,'long')+'</option>').join('')}<option value="">All months</option></select></label>
  <div class="row"><button class="soft grow" onclick="report(true)">Excel ↓</button><button class="soft grow" onclick="report(false)">CSV ↓</button></div>
  <label>Import JSON, Excel or CSV<input type="file" accept=".json,.xlsx,.xls,.csv" onchange="restore(this)"></label></details>
- <details><summary>Privacy & storage</summary><p>Expenses stay in this browser profile. Anyone with access to this profile can view them. Clearing site data can erase your records. Keep a private JSON backup.</p><p>Excel and CSV import and Excel export load SheetJS from cdnjs over the internet. The library runs in this page and can access its data. CSV export and JSON work offline. There is no account or cloud sync.</p></details>`
+ <details><summary>Privacy & storage</summary><p>Expenses are stored locally. Cloud backup is optional. Anyone with access to this profile can view them. Clearing site data can erase your records. Keep a private JSON backup.</p><p>Excel and CSV import and Excel export load SheetJS from cdnjs over the internet. The spreadsheet tool runs in a sandbox and receives only the selected file or export rows. CSV export and JSON work offline. Cloud backup is separate from live sync.</p></details>`
  $('theme').value=data.theme;$('theme').onchange=e=>save(a=>a.theme=e.target.value)
 }
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}
-async function excel(){
- if(window.XLSX)return
- await new Promise((ok,fail)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=ok;s.onerror=()=>fail(Error('Spreadsheet library unavailable. Use JSON or export CSV offline.'));document.head.append(s)})
+function spreadsheet(job){
+ return new Promise((resolve,reject)=>{
+ const frame=document.createElement('iframe')
+ frame.hidden=true;frame.setAttribute('sandbox','allow-scripts')
+ const finish=(value,err)=>{clearTimeout(timeout);window.removeEventListener('message',receive);frame.remove();if(err)reject(Error(err));else resolve(value)}
+ const receive=e=>{if(e.source===frame.contentWindow)finish(e.data?.result,e.data?.error)}
+ const timeout=setTimeout(()=>finish(null,'Spreadsheet unavailable. Try JSON or CSV export.'),25000)
+ window.addEventListener('message',receive)
+ frame.onload=()=>frame.contentWindow?.postMessage(job,'*')
+ frame.srcdoc=`<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline' https://cdnjs.cloudflare.com"><scr`+`ipt src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></scr`+`ipt><scr`+`ipt>
+ onmessage=e=>{
+ try{
+ if(!self.XLSX)throw Error('Connect to the internet to use Excel.')
+ let result
+ if(e.data.rows){const wb=XLSX.utils.book_new(),ws=XLSX.utils.json_to_sheet(e.data.rows);ws['!cols']=[14,24,38,16].map(wch=>({wch}));XLSX.utils.book_append_sheet(wb,ws,'Expenses');result=XLSX.write(wb,{bookType:'xlsx',type:'array'})}
+ else{const wb=XLSX.read(e.data.file,{type:'array',cellDates:true});result=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]])}
+ parent.postMessage({result},'*')
+ }catch(e){parent.postMessage({error:e.message},'*')}
+ }
+ </scr`+`ipt>`
+ document.body.append(frame)
+ })
 }
+
 async function report(book){
- const m=$('range').value,rows=rowsFor(m).reverse().map(x=>({Date:x.date,Category:x.category,Description:x.note,Amount:x.amount})),name='Kharcha-'+(m||'all')
+ const m=$('range').value,rows=rowsFor(m).slice().reverse().map(x=>({Date:x.date,Category:x.category,Description:x.note,Amount:x.amount})),name='Kharcha-'+(m||'all')
  if(!rows.length)return toast('No expenses for this period')
  try{
- if(book){await excel();const wb=XLSX.utils.book_new(),ws=XLSX.utils.json_to_sheet(rows);ws['!cols']=[14,24,38,16].map(wch=>({wch}));XLSX.utils.book_append_sheet(wb,ws,'Expenses');XLSX.writeFile(wb,name+'.xlsx')}
+ if(book){const file=await spreadsheet({rows});if(!locked)download(new Blob([file],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),name+'.xlsx')}
  else download(new Blob(['\ufeffDate,Category,Description,Amount\r\n',rows.map(r=>Object.values(r).map(v=>'"'+String(v??'').replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}),name+'.csv')
  }catch(e){alert(e.message)}
 }
@@ -159,7 +266,8 @@ async function restore(input){
  try{
  const json=/\.json$/i.test(f.name);let j={},rows
  if(json){j=JSON.parse(await f.text());rows=j.expenses||j.e}
- else{await excel();const wb=XLSX.read(await f.arrayBuffer(),{cellDates:true});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]])}
+ else rows=await spreadsheet({file:await f.arrayBuffer()})
+ if(locked)return
  if(!Array.isArray(rows)||!json&&!rows.length)throw Error('No expense table found.')
  const ids=new Set(data.expenses.map(x=>x.id)),add=[]
  for(const x of rows){
@@ -204,6 +312,7 @@ async function stopQuick(c){
  try{const reg=await navigator.serviceWorker?.getRegistration();for(const n of await reg?.getNotifications({tag})||[])if(!c||n.data?.category===c)n.close();if(!c)toast('Preset turned off')}catch{toast('Dismiss the notification to stop')}
 }
 function quick(){
+ if(lockInfo())return toast('Presets are disabled while using screen lock.')
  if(!data.categories.length)return toast('Create a category in Budgets first')
  if(!('Notification'in window)||!navigator.serviceWorker||!('actions'in Notification.prototype)||Notification.maxActions===0)return alert('Notification actions need a supported browser such as Chrome on Android. Use the shortcut instead.')
  modal('Quick expense',amountField()+'<label>Category<select id="quickCat">'+choices()+'</select></label>','Enable notification',async()=>{
@@ -218,27 +327,273 @@ function quick(){
 }
 let draining=false
 async function refresh(){
- if(sheet.open||draining)return
+ if(locked||sheet.open||draining)return
  draining=true
  try{
  if(raw!==localStorage.getItem(key)){read();render()}
  const q=await queued('get')
- if(sheet.open||!q.length)return
+ if(locked||sheet.open||!q.length)return
  const add=q.filter(x=>!data.expenses.some(y=>y.id===x.id))
  if(add.length&&!save(a=>{for(const x of add){a.expenses.push(x);if(!a.categories.includes(x.category))a.categories.push(x.category)}}))return
  await queued('delete',q);toast('Quick expenses saved · '+add.length)
  }catch{toast('Unable to check pending entries')}finally{draining=false}
 }
 let registration
+let selectedDay='',calendarOn=false
+function switchInsight(value){calendarOn=value;render()}
+function calendar(rows){
+ const offset=(new Date(month+'-01T12:00').getDay()+6)%7,days=new Date(+month.slice(0,4),+month.slice(5),0).getDate()
+ const groups=new Map()
+ for(const x of rows){if(!groups.has(x.date))groups.set(x.date,[]);groups.get(x.date).push(x)}
+ if(!selectedDay.startsWith(month))selectedDay=month===now()?today():rows[0]?.date||month+'-01'
+ const amounts=Array.from({length:days},(_,i)=>sum(groups.get(month+'-'+String(i+1).padStart(2,'0'))||[]))
+ const max=Math.max(1,...amounts),items=groups.get(selectedDay)||[]
+ return `<div class="card cal"><div class="row"><h3>${pretty(month,'long')}</h3><b>${money(sum(rows))}</b></div>
+ <p>Darker tiles show higher spending. Tap a day for details.</p>
+ <div class="week">${'Mo Tu We Th Fr Sa Su'.split(' ').map(d=>'<small>'+d+'</small>').join('')}${'<span></span>'.repeat(offset)}
+ ${amounts.map((v,i)=>{const day=month+'-'+String(i+1).padStart(2,'0')
+ return `<button aria-label="${day}, ${money(v)}" aria-pressed="${day===selectedDay}" style="--level:${v?.12+.38*Math.sqrt(v/max):0}" onclick="selectedDay='${day}';render()">${i+1}${v?'<i></i>':''}</button>`}).join('')}</div></div>
+ <div class="row"><h2>${dateLabel.format(new Date(selectedDay+'T12:00'))}</h2><b>${money(sum(items))}</b></div>
+ ${items.length?'<div class="card list">'+entries(items)+'</div>':'<p>No entries on this day.</p>'}
+ <button class="soft more" onclick="expense(undefined,selectedDay)">＋ Add for this day</button>`
+}
+const recentTrash=a=>(a.trash||[]).filter(t=>Date.now()-t.at<7*86400000)
+function removeEntry(i){
+ const x=data.expenses[i];if(!x)return
+ const id=crypto.randomUUID()
+ if(save(a=>{a.trash=[{at:Date.now(),id,x:a.expenses.splice(i,1)[0],i},...recentTrash(a)]})){
+ toast('Deleted '+money(x.amount));clearTimeout(timer)
+ const undo=document.createElement('button');undo.textContent='Undo';undo.onclick=()=>recover(id)
+ $('toast').append(undo);timer=setTimeout(()=>$('toast').hidden=true,10000)
+ }
+}
+function recover(id){
+ const t=recentTrash(data).find(r=>r.id===id)
+ if(!t)return toast('Recovery period ended')
+ if(data.expenses.some(x=>x.id===t.x.id))return toast('Already restored')
+ if(save(a=>{a.expenses.splice(t.i,0,t.x);a.trash=recentTrash(a).filter(r=>r.id!==id);if(!a.categories.includes(t.x.category))a.categories.push(t.x.category)}))toast('Expense restored')
+}
+function trashView(){
+ const trash=recentTrash(data)
+ return trash.length?`<details><summary>Recently deleted · ${trash.length}</summary><p>Restore within seven days. Deleted entries stay local and are excluded from new backups.</p>${trash.map(t=>`<div class="row"><div>${esc(t.x.category)} · ${money(t.x.amount)}<small>${esc(t.x.date)} · ${esc(t.x.note)}</small></div><button class="link" onclick="recover('${t.id}')">Restore</button></div>`).join('')}</details>`:''
+}
+function swipeSetup(){
+ let start,skipUntil=0
+ const clear=()=>view.querySelectorAll('.slid').forEach(e=>e.classList.remove('slid'))
+ view.addEventListener('pointerdown',e=>{
+ const row=e.target.closest('.gesture')
+ if(!e.target.closest('.tools'))clear()
+ start=row&&e.isPrimary?{row,x:e.clientX,y:e.clientY}:null
+ })
+ view.addEventListener('pointercancel',()=>start=null)
+ view.addEventListener('pointerup',e=>{
+ if(!start)return
+ const {row,x,y}=start;start=null
+ if(Math.abs(e.clientX-x)>48&&Math.abs(e.clientY-y)<30){
+ row.parentNode.classList.add('slid');skipUntil=Date.now()+350
+ }
+ })
+ view.addEventListener('click',e=>{if(e.target.closest('.gesture')&&Date.now()<skipUntil){e.preventDefault();e.stopPropagation()}},true)
+}
+const bytes=s=>new TextEncoder().encode(s),hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join('')
+const random=n=>crypto.getRandomValues(new Uint8Array(n)),digest=async s=>hex(await crypto.subtle.digest('SHA-256',bytes(s)))
+const unhex=s=>new Uint8Array(s.match(/../g).map(x=>parseInt(x,16)))
+const lockKey=key+'-screen',cloudKey=key+'-cloud'
+let locked=false,verifying=false
+const lockInfo=()=>JSON.parse(localStorage.getItem(lockKey)||'null')
+async function verifyCredential(id){
+ const challenge=random(32)
+ const r=await navigator.credentials.get({publicKey:{challenge,userVerification:'required',allowCredentials:[{id:unhex(id),type:'public-key'}],timeout:60000}})
+ if(!r||hex(r.rawId)!==id||!(new Uint8Array(r.response.authenticatorData)[32]&4))throw Error('Device verification failed')
+}
+function lockScreen(){
+ if(!lockInfo()||verifying||locked)return
+ locked=true
+ if(sheet.open)sheet.close()
+ $('toast').hidden=true
+ document.body.classList.add('locked')
+ $('gate').innerHTML='<h1>Kharcha</h1><p>Verify on this device to see your expenses.</p><button class="solid" onclick="unlock(false)">Unlock</button><button class="link" onclick="unlock(true)">Use recovery code</button>'
+}
+async function unlock(recovery){
+ if(verifying)return
+ verifying=true
+ try{
+ const info=lockInfo()
+ if(info&&recovery){
+ const code=prompt('Enter your screen recovery code to turn off the lock.')
+ if(!code||await digest(code.trim())!==info.recovery)throw Error()
+ localStorage.removeItem(lockKey)
+ }else if(info)await verifyCredential(info.id)
+ locked=false;document.body.classList.remove('locked')
+ if(!data)await boot();else{await refresh();render();scheduleBackup()}
+ }catch{toast('Could not unlock. Please retry.')}finally{verifying=false}
+}
+async function setLock(){
+ if(verifying)return
+ verifying=true
+ try{
+ const old=lockInfo()
+ if(old){await verifyCredential(old.id);localStorage.removeItem(lockKey);return render()}
+ if(!window.PublicKeyCredential||!await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())return alert('This browser needs a supported device lock and HTTPS.')
+ const c=await navigator.credentials.create({publicKey:{challenge:random(32),rp:{name:'Kharcha'},user:{id:random(20),name:'Kharcha '+today(),displayName:'Kharcha screen lock'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}})
+ const code=hex(random(12))
+ if(prompt('Save this separate screen recovery code privately. Copy it and tap OK to enable the lock.',code)!==code)return
+ localStorage.setItem(lockKey,JSON.stringify({id:hex(c.rawId),recovery:await digest(code)}))
+ await stopQuick();render();toast('Screen lock enabled')
+ }catch{alert('Device verification was cancelled or unavailable. Lock settings unchanged.')}finally{verifying=false}
+}
+function privacyControls(){
+ return `<details><summary>Screen lock · ${lockInfo()?'On':'Off'}</summary>
+ <p>Use your phone’s fingerprint, face or device PIN when opening or returning to Kharcha. This hides the interface. Local records remain readable in browser storage. Notification presets are disabled while locked.</p>
+ <button class="soft" onclick="setLock()">${lockInfo()?'Disable':'Enable'} device lock</button> ${lockInfo()?'<button class="link" onclick="lockScreen()">Lock now</button>':''}</details>`
+}
+
+const setupSQL="-- Private single-household backup vault. Run once in a dedicated Supabase project.\nbegin;\ncreate schema kharcha_private;\nrevoke all on schema kharcha_private from public, anon, authenticated;\ncreate table kharcha_private.snapshots (\n day date primary key,\n rev uuid not null,\n ts timestamptz not null,\n payload text not null\n);\nalter table kharcha_private.snapshots enable row level security;\nrevoke all on kharcha_private.snapshots from public, anon, authenticated;\ncreate function public.kharcha_v1(token text, operation text, expected text default '', content text default '', selected text default '')\nreturns jsonb language plpgsql security definer set search_path='' as $$\ndeclare\n current_rev text;\n new_rev uuid;\n result jsonb;\nbegin\n if token is null or encode(sha256(convert_to(token,'UTF8')),'hex') <> 'REPLACE_HASH' then\n  raise exception 'Invalid recovery key';\n end if;\n if operation = 'list' then\n  select coalesce(jsonb_agg(jsonb_build_object('day',day,'rev',rev,'ts',ts) order by ts desc),'[]'::jsonb) into result from kharcha_private.snapshots;\n  return result;\n elsif operation = 'read' then\n  select jsonb_build_object('payload',payload,'rev',rev) into result from kharcha_private.snapshots where rev::text=selected;\n  return result;\n elsif operation = 'save' then\n  if content is null or length(content) not between 30 and 8000000 then raise exception 'Invalid snapshot size'; end if;\n  perform pg_advisory_xact_lock(9744088751);\n  select rev::text into current_rev from kharcha_private.snapshots order by ts desc limit 1;\n  if coalesce(current_rev,'') is distinct from expected then raise exception 'Newer backup found'; end if;\n  new_rev:=gen_random_uuid();\n  insert into kharcha_private.snapshots(day,rev,ts,payload)\n  values((clock_timestamp() at time zone 'UTC')::date,new_rev,clock_timestamp(),content)\n  on conflict(day) do update set rev=excluded.rev,ts=excluded.ts,payload=excluded.payload;\n  delete from kharcha_private.snapshots where day in (select day from kharcha_private.snapshots order by ts desc offset 7);\n  return jsonb_build_object('rev',new_rev);\n end if;\n raise exception 'Invalid operation';\nend;\n$$;\nrevoke all on function public.kharcha_v1(text,text,text,text,text) from public, anon, authenticated;\ngrant execute on function public.kharcha_v1(text,text,text,text,text) to anon;\ncommit;\n"
+// The vault key never leaves the browser. RPC receives only a separate derived capability.
+const cloud=()=>JSON.parse(localStorage.getItem(cloudKey)||'null')
+const publicData=({expenses,categories,budget,categoryBudgets,theme})=>({expenses,categories,budget,categoryBudgets,theme})
+const b64=buf=>{let s='';const a=new Uint8Array(buf);for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s)}
+const un64=s=>Uint8Array.from(atob(s),v=>v.charCodeAt(0))
+async function cipher(c){
+ return crypto.subtle.importKey('raw',unhex(await digest('vault:'+c.secret)),'AES-GCM',false,['encrypt','decrypt'])
+}
+async function seal(c,text){
+ const iv=random(12)
+ return hex(iv)+b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},await cipher(c),bytes(text)))
+}
+async function openVault(c,blob){
+ const out=await crypto.subtle.decrypt({name:'AES-GCM',iv:unhex(blob.slice(0,24))},await cipher(c),un64(blob.slice(24)))
+ return JSON.parse(new TextDecoder().decode(out))
+}
+async function rpc(c,operation,args={}){
+ if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(c.url)||!/^sb_publishable_[\w-]+$/.test(c.pub)||!/^[a-f0-9]{64}$/.test(c.secret))throw Error('Check project URL, publishable key and 64-character vault key.')
+ const r=await fetch(c.url+'/rest/v1/rpc/kharcha_v1',{method:'POST',redirect:'error',cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(25000),headers:{apikey:c.pub,'Content-Type':'application/json'},body:JSON.stringify({operation,token:await digest('access:'+c.secret),...args})})
+ if(!r.ok){const reason=await r.text();throw Error(reason.includes('Newer backup')?'Newer cloud copy found. Check history before reconnecting.':'Backup request failed. Check setup, keys and project status.')}
+ return r.json()
+}
+let backupBusy=false,backupTimer,backupNote='',reviewed=false
+function statusNote(s){
+ backupNote=s
+ const p=$('cloudStatus')
+ if(p)p.textContent=s
+}
+function scheduleBackup(){
+ if(!cloud()?.auto)return
+ statusNote('Changes pending');clearTimeout(backupTimer);backupTimer=setTimeout(()=>backup(),1800)
+}
+async function backup(force=false){
+ if(locked||backupBusy||!data)return
+ const before=localStorage.getItem(cloudKey),c=JSON.parse(before)
+ if(!c||!c.auto||raw!==localStorage.getItem(key))return
+ if(!navigator.onLine)return statusNote('Offline · waiting to back up')
+ backupBusy=true
+ try{
+ const snapshot=JSON.stringify(publicData(data)),hash=await digest(snapshot)
+ if(hash===c.hash&&!force)return statusNote('Last backup · '+new Date(c.time).toLocaleString('en-IN'))
+ statusNote('Backing up…')
+ const content=await seal(c,snapshot)
+ if(before!==localStorage.getItem(cloudKey)||locked)return
+ const result=await rpc(c,'save',{expected:c.rev,content})
+ if(!result?.rev)throw Error('Backup was not confirmed.')
+ if(before!==localStorage.getItem(cloudKey))return
+ localStorage.setItem(cloudKey,JSON.stringify({...c,hash,time:Date.now(),rev:result.rev}))
+ statusNote('Last backup · '+new Date().toLocaleString('en-IN'))
+ if(snapshot!==JSON.stringify(publicData(data)))scheduleBackup()
+ }catch(e){statusNote('Pending · '+e.message)}finally{backupBusy=false}
+}
+function cloudPanel(){
+ const c=cloud()
+ return `<details><summary>Cloud backup · ${!c?'Off':c.auto?'On':'View only'}</summary><p id="cloudStatus" role="status">${esc(backupNote||(c?.time?'Last backup · '+new Date(c.time).toLocaleString('en-IN'):'No verified backup on this device.'))}</p>
+ ${c?`<button class="soft" onclick="historyList()">Backup history</button> <button class="link" onclick="${c.auto?'backup(true)':'enableWrites()'}">${c.auto?'Back up now':'Enable writing'}</button>
+ <button class="link" onclick="disconnect()">Disconnect</button><div id="versions"></div>`:'<button class="soft" onclick="connectVault(true)">New vault</button> <button class="link" onclick="connectVault(false)">Connect existing</button>'}
+ <p>Personal Supabase project. Encrypted copies of expenses, budgets, categories and theme. Up to seven saved UTC days, one copy per day. Use one writing device. No automatic merging.</p></details>`
+}
+function disconnect(){
+ if(backupBusy)return toast('Wait for backup to finish')
+ if(!confirm('Disconnect this browser? Save your vault key first. Cloud copies remain on Supabase.'))return
+ localStorage.removeItem(cloudKey);backupNote='';render()
+}
+async function connectVault(fresh){
+ const secret=fresh?hex(random(32)):''
+ modal(fresh?'New private vault':'Connect vault',`
+ ${fresh?'<p>Use a fresh, dedicated Supabase project. Save this vault key outside the phone. Losing it can make recovery impossible.</p>':''}
+ <label>Vault key<input id="secret" required autocomplete="off" value="${secret}" ${fresh?'readonly':''}></label>
+ ${fresh?'<button type="button" class="soft" id="sql">Copy setup SQL</button><p>Run the copied SQL once in Supabase SQL Editor. Then enter the project details below.</p>':''}
+ <label>Project URL<input type="url" id="server" required placeholder="https://project.supabase.co"></label>
+ <label>Publishable key<input required id="publish" placeholder="sb_publishable_…"></label>
+ <p>Credentials including the vault key stay in this browser. Only connect on a trusted device.</p><small id="err" role="status"></small>`,fresh?'Enable automatic backup':'Connect in view mode', async()=>{
+ const c={url:$('server').value.trim().replace(/\/$/,''),pub:$('publish').value.trim(),secret:$('secret').value.trim(),auto:fresh,rev:''}
+ const target=$('err');target.textContent='Checking connection…'
+ try{
+ const list=await rpc(c,'list')
+ if(!Array.isArray(list)||fresh&&list.length)throw Error('Use Connect existing for a configured vault.')
+ if(!sheet.open||locked||target!==$('err')||cloud())return
+ if(fresh&&!confirm('Vault key saved safely? Upload an encrypted copy of this device’s records now?'))return
+ localStorage.setItem(cloudKey,JSON.stringify(c));sheet.close();render()
+ if(fresh)await backup(true);else await historyList()
+ }catch(e){target.textContent=e.message}
+ })
+ if(fresh)$('sql').onclick=async()=>{
+ const sql=setupSQL.replace('REPLACE_HASH',await digest(await digest('access:'+secret)))
+ try{await navigator.clipboard.writeText(sql);$('sql').textContent='SQL copied'}catch{download(new Blob([sql]),'Kharcha-setup.sql')}
+ }
+}
+async function historyList(){
+ const c=cloud(),el=$('versions')
+ try{
+ const list=await rpc(c,'list')
+ if(locked||!el.isConnected)return
+ el.parentElement.open=true;el.innerHTML=list.length?'':'<p>No copies yet.</p>'
+ for(const item of list){
+ const button=document.createElement('button');button.className='item'
+ button.textContent=new Date(item.ts).toLocaleString('en-IN')+' · Recover'
+ button.onclick=async()=>{
+ try{
+ const r=await rpc(c,'read',{selected:item.rev})
+ if(!r)throw Error('Refresh the list and retry.')
+ const copy=await openVault(c,r.payload)
+ if(!Array.isArray(copy.expenses)||!Array.isArray(copy.categories)||!Array.isArray(copy.categoryBudgets))throw Error('Invalid backup')
+ if(locked||!el.isConnected)return
+ const blank=!data.expenses.length&&!data.categories.length&&!data.budget&&!data.categoryBudgets.length
+ if(blank&&confirm('Restore '+copy.expenses.length+' entries to this empty browser? Cancel to download JSON instead.')){
+ if(save(a=>Object.assign(a,copy)))toast('Restored on this device')
+ }else{download(new Blob([JSON.stringify(copy)],{type:'application/json'}),'Recovered-'+item.day+'.json');toast('Private JSON downloaded. Import to merge.')}
+ }catch(e){statusNote('Recovery failed. '+e.message)}
+ }
+ el.append(button)
+ }
+ }catch(e){statusNote(e.message)}
+}
+async function enableWrites(){
+ const c=cloud()
+ try{
+ const last=(await rpc(c,'list'))[0]
+ if(locked||cloud()?.secret!==c.secret)return
+ if(last){
+ const current=await rpc(c,'read',{selected:last.rev})
+ if(!current||JSON.stringify(await openVault(c,current.payload))!==JSON.stringify(publicData(data)))return statusNote('Restore the latest copy in an empty profile first. Writing blocked to protect cloud data.')
+ }
+ if(!confirm('Make this your writing device? Disconnect the old device first.'))return
+ localStorage.setItem(cloudKey,JSON.stringify({...c,rev:last?.rev||'',auto:true}));render();backup(true)
+ }catch(e){statusNote(e.message)}
+}
+
 async function boot(){
+ swipeSetup()
+ 
  try{read();render()}catch{view.textContent='Unable to read saved data. Keep this browser storage intact and try your previous version.';return}
  if(params.get('a')==='add')expense()
  if(location.search)history.replaceState(null,'',location.pathname)
- sheet.onclose=refresh
+ sheet.onclose=()=>{if(!sheet.open)form.replaceChildren();refresh()}
  window.addEventListener('storage',refresh)
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh();registration?.update().catch(()=>{})}})
  window.addEventListener('online',()=>registration?.update().catch(()=>{}))
  await refresh()
+ scheduleBackup()
+ window.addEventListener('online',scheduleBackup)
+ window.addEventListener('pagehide',lockScreen)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)lockScreen();else if(!locked)scheduleBackup()})
+ setInterval(()=>{if(!locked&&!document.hidden&&cloud()?.auto)backup()},120000)
  if('serviceWorker'in navigator){
  let controlled=!!navigator.serviceWorker.controller
  navigator.serviceWorker.oncontrollerchange=()=>{if(controlled)$('update').hidden=false;controlled=true}
@@ -246,5 +601,6 @@ async function boot(){
  try{registration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});setInterval(()=>{if(!document.hidden)registration.update().catch(()=>{})},60000)}catch{toast('Offline setup unavailable. Reopen online.')}
  }
 }
-boot()
+window.addEventListener('storage',e=>{if(e.key===lockKey&&e.newValue)lockScreen()})
+try{if(lockInfo())lockScreen();else boot()}catch{view.textContent='Browser storage is unavailable.'}
 </script></body></html>

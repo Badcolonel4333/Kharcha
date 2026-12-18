@@ -18,7 +18,7 @@ const tag='kharcha-quick'
 function preset(reg,x,body='Tap Save to record one expense'){
  return reg.showNotification('₹'+x.amount+' · '+x.category,{body,icon:'./icon-192.png',tag,data:x,actions:[{action:'save',title:'Save'}],silent:true})
 }
-const cacheName='kharcha-v4.3-shell'
+const cacheName='kharcha-v4.5-shell'
 const files=['./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png']
 self.oninstall=e=>e.waitUntil((async()=>{
  const c=await caches.open(cacheName)
@@ -34,9 +34,9 @@ self.onfetch=e=>{
  if(r.method!=='GET'||!r.url.startsWith(self.registration.scope))return
  e.respondWith((async()=>{
  const c=await caches.open(cacheName)
- if(r.mode==='navigate'){
- try{const res=await fetch(r,{cache:'no-store'});if(res.ok)return res}catch{}
- return c.match('./index.html')
+ if(r.mode==='navigate'&&new URL(r.url).pathname.match(/\/(index\.html)?$/)){
+ const page=await c.match('./index.html')
+ return page||fetch(r)
  }
  return await c.match(r)||fetch(r)
  })())
